@@ -1,0 +1,22 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Local data & state
+qdrant_data/
+checkpoints.db
+checkpoints.db-shm
+checkpoints.db-wal
+data/cache/
+
+# Eval outputs
+eval/report.json
