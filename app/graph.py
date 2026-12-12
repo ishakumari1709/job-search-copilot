@@ -13,8 +13,8 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
+from app.mcp_client import fetch_jobs_via_mcp
 from app.observability import create_langfuse_handler
-from app.retrieval import load_sample_jobs
 from app.state import GapAnalysis, GraphState, Job, ResumeProfile, ToolError
 from app.tools import (
     draft_summary,
@@ -40,31 +40,9 @@ def fetch_jobs_from_source(
     query: str,
     location: str | None = None,
     limit: int = 5,
-) -> list[dict[str, Any]]:
-    """Fetch jobs from local dataset (replaced by MCP search_jobs in Phase 6)."""
-    tokens = [t.lower() for t in query.split() if len(t) > 1]
-    loc_lower = (location or "").strip().lower()
-    jobs = load_sample_jobs()
-
-    scored: list[tuple[int, dict[str, Any]]] = []
-    for job in jobs:
-        haystack = " ".join(
-            [
-                job.get("title", ""),
-                job.get("description", ""),
-                " ".join(job.get("skills") or []),
-                job.get("location", ""),
-            ]
-        ).lower()
-        hits = sum(1 for tok in tokens if tok in haystack)
-        if loc_lower and loc_lower not in job.get("location", "").lower():
-            continue
-        if hits > 0 or not tokens:
-            item = {**job, "source": "mcp"}
-            scored.append((hits, item))
-
-    scored.sort(key=lambda pair: pair[0], reverse=True)
-    return [item for _, item in scored[:limit]]
+) -> list[dict[str, Any]] | ToolError:
+    """Fetch jobs via the MCP search_jobs tool."""
+    return fetch_jobs_via_mcp(query=query, location=location, limit=limit)
 
 
 def parse_resume_node(state: GraphState) -> dict[str, Any]:
@@ -101,6 +79,13 @@ def fetch_jobs_node(state: GraphState) -> dict[str, Any]:
             query=query or "software engineer",
             location=state.get("location"),
         )
+        if isinstance(fetched, ToolError):
+            return {
+                "jobs": list(state.get("jobs") or []),
+                "attempts": attempts,
+                "errors": _append_error(state, f"fetch_jobs: {fetched.error_type}: {fetched.message}"),
+                "path_taken": path,
+            }
         return {"jobs": fetched, "attempts": attempts, "path_taken": path}
     except Exception as exc:
         return {
