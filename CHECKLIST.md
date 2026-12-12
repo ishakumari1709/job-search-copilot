@@ -9,7 +9,7 @@
 | 4 | Linear LangGraph | Done | `phase-4-pass` | `app/graph.py` with `SqliteSaver` (`checkpoints.db`); 3 consecutive live runs + checkpoints + 17 pytest passed |
 | 5 | Branching, retries, fallback and approval | Done | `phase-5-pass` | Conditional routing, 2-attempt `fetch_jobs` retry, `fallback`, `human_approval` `interrupt()`/`Command(resume=...)`; live + 19 pytest passed |
 | 6 | MCP server and client | Done | `phase-6-pass` | `mcp_server/jobs_server.py` (FastMCP + cache), `app/mcp_client.py` (`MultiServerMCPClient` + crash/timeout guards); live + 23 pytest passed |
-| 7 | FastAPI wrapper | Pending | | |
+| 7 | FastAPI wrapper | Done | `phase-7-pass` | `app/main.py` (`/health`, `/analyze`, `/approve` with size caps & 4xx errors); live e2e + 26 pytest passed |
 | 8 | Evaluation and monitoring | Pending | | |
 | 9 | CI quality gate | Pending | | |
 | 10 | Docker | Pending | | |
