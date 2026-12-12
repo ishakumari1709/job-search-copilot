@@ -1,0 +1,502 @@
+[
+  {
+    "id": "job-001",
+    "title": "AI / LangGraph Engineer",
+    "company": "VectorPulse AI",
+    "location": "Bengaluru, India",
+    "url": "https://example.com/jobs/job-001",
+    "description": "Build multi-step agentic workflows using LangGraph, LangChain, Python, and FastAPI. Design Qdrant vector retrieval pipelines, structured output schemas with Pydantic, and Langfuse tracing.",
+    "skills": ["Python", "LangGraph", "LangChain", "FastAPI", "Qdrant", "Pydantic", "Langfuse", "Docker"],
+    "source": "index"
+  },
+  {
+    "id": "job-002",
+    "title": "Senior Python Backend Engineer",
+    "company": "FinLedger Systems",
+    "location": "Mumbai, India",
+    "url": "https://example.com/jobs/job-002",
+    "description": "Design high-throughput REST APIs and microservices in Python and FastAPI backed by PostgreSQL and Redis. Write thorough pytest suites and maintain Dockerized CI/CD pipelines.",
+    "skills": ["Python", "FastAPI", "PostgreSQL", "Redis", "Docker", "Pytest", "REST APIs"],
+    "source": "index"
+  },
+  {
+    "id": "job-003",
+    "title": "RAG & Applied LLM Engineer",
+    "company": "LexiSearch Labs",
+    "location": "Remote",
+    "url": "https://example.com/jobs/job-003",
+    "description": "Develop retrieval-augmented generation systems with sentence-transformers, Qdrant, cross-encoder reranking, and evaluation harnesses. Optimize prompt templates and latency.",
+    "skills": ["Python", "Qdrant", "RAG", "Embeddings", "FastAPI", "Docker"],
+    "source": "index"
+  },
+  {
+    "id": "job-004",
+    "title": "Full-Stack TypeScript Engineer",
+    "company": "CloudCanvas",
+    "location": "Hyderabad, India",
+    "url": "https://example.com/jobs/job-004",
+    "description": "Build interactive web applications using React, Next.js, TypeScript, and Node.js. Integrate GraphQL APIs and Tailwind CSS with strong focus on accessibility and Core Web Vitals.",
+    "skills": ["TypeScript", "React", "Next.js", "Node.js", "GraphQL", "Tailwind CSS"],
+    "source": "index"
+  },
+  {
+    "id": "job-005",
+    "title": "DevOps & Kubernetes Platform Engineer",
+    "company": "ScaleGrid",
+    "location": "Pune, India",
+    "url": "https://example.com/jobs/job-005",
+    "description": "Manage AWS EKS Kubernetes clusters, Terraform infrastructure-as-code, Helm charts, Prometheus/Grafana observability, and GitHub Actions deployment pipelines.",
+    "skills": ["Kubernetes", "Terraform", "AWS", "Docker", "Helm", "Prometheus", "GitHub Actions"],
+    "source": "index"
+  },
+  {
+    "id": "job-006",
+    "title": "Data Engineer (Spark & Airflow)",
+    "company": "StreamMetrics",
+    "location": "Bengaluru, India",
+    "url": "https://example.com/jobs/job-006",
+    "description": "Build batch and streaming ETL pipelines using Apache Spark, Apache Airflow, Kafka, and Snowflake. Model warehouse tables in dbt and SQL.",
+    "skills": ["Python", "Apache Spark", "Airflow", "Kafka", "Snowflake", "SQL", "dbt"],
+    "source": "index"
+  },
+  {
+    "id": "job-007",
+    "title": "Android Kotlin Developer",
+    "company": "PocketPay",
+    "location": "Gurugram, India",
+    "url": "https://example.com/jobs/job-007",
+    "description": "Develop native Android mobile apps in Kotlin and Jetpack Compose with offline-first Room persistence, Retrofit networking, and Coroutines.",
+    "skills": ["Kotlin", "Android", "Jetpack Compose", "Coroutines", "Room", "Retrofit"],
+    "source": "index"
+  },
+  {
+    "id": "job-008",
+    "title": "MLOps Infrastructure Engineer",
+    "company": "ModelForge",
+    "location": "Remote",
+    "url": "https://example.com/jobs/job-008",
+    "description": "Automate model training, evaluation, and vLLM/Triton serving pipelines on Kubernetes. Implement MLflow experiment tracking, feature stores, and GPU autoscaling.",
+    "skills": ["Python", "Kubernetes", "MLflow", "Docker", "PyTorch", "vLLM"],
+    "source": "index"
+  },
+  {
+    "id": "job-009",
+    "title": "Site Reliability Engineer (SRE)",
+    "company": "UptimeCore",
+    "location": "Chennai, India",
+    "url": "https://example.com/jobs/job-009",
+    "description": "Improve service SLOs, incident response, and distributed tracing using OpenTelemetry, Go, Linux internals, and Terraform.",
+    "skills": ["Go", "Linux", "OpenTelemetry", "Terraform", "Kubernetes", "Prometheus"],
+    "source": "index"
+  },
+  {
+    "id": "job-010",
+    "title": "Django Backend Developer",
+    "company": "EduTrack",
+    "location": "Noida, India",
+    "url": "https://example.com/jobs/job-010",
+    "description": "Maintain and scale Django REST Framework services, Celery background workers, PostgreSQL schemas, and automated pytest test suites.",
+    "skills": ["Python", "Django", "Django REST Framework", "Celery", "PostgreSQL", "Pytest"],
+    "source": "index"
+  },
+  {
+    "id": "job-011",
+    "title": "Frontend React & Redux Engineer",
+    "company": "ShopSwift",
+    "location": "Bengaluru, India",
+    "url": "https://example.com/jobs/job-011",
+    "description": "Craft responsive e-commerce storefronts with React, Redux Toolkit, TypeScript, and Vite. Write end-to-end Playwright tests.",
+    "skills": ["React", "Redux", "TypeScript", "JavaScript", "Playwright", "CSS"],
+    "source": "index"
+  },
+  {
+    "id": "job-012",
+    "title": "Computer Vision Research Engineer",
+    "company": "Visionary Robotics",
+    "location": "Hyderabad, India",
+    "url": "https://example.com/jobs/job-012",
+    "description": "Train object detection and segmentation models in PyTorch and ONNX Runtime for edge cameras. Optimize inference with TensorRT and OpenCV.",
+    "skills": ["Python", "PyTorch", "OpenCV", "ONNX", "TensorRT", "Computer Vision"],
+    "source": "index"
+  },
+  {
+    "id": "job-013",
+    "title": "Application Security Engineer",
+    "company": "ShieldNet",
+    "location": "Remote",
+    "url": "https://example.com/jobs/job-013",
+    "description": "Perform threat modeling, SAST/DAST automation, OAuth2/OIDC security reviews, and penetration testing for cloud-native web APIs.",
+    "skills": ["AppSec", "OAuth2", "OWASP", "Python", "SAST", "Penetration Testing"],
+    "source": "index"
+  },
+  {
+    "id": "job-014",
+    "title": "iOS SwiftUI Engineer",
+    "company": "HealthPulse",
+    "location": "Mumbai, India",
+    "url": "https://example.com/jobs/job-014",
+    "description": "Build consumer health tracking features in Swift and SwiftUI using Combine, CoreData, and HealthKit APIs.",
+    "skills": ["Swift", "SwiftUI", "iOS", "CoreData", "Combine"],
+    "source": "index"
+  },
+  {
+    "id": "job-015",
+    "title": "Data Scientist (Pricing & Forecasting)",
+    "company": "RetailIQ",
+    "location": "Bengaluru, India",
+    "url": "https://example.com/jobs/job-015",
+    "description": "Develop demand forecasting and dynamic pricing models using scikit-learn, XGBoost, LightGBM, pandas, and SQL.",
+    "skills": ["Python", "scikit-learn", "XGBoost", "pandas", "SQL", "Statistics"],
+    "source": "index"
+  },
+  {
+    "id": "job-016",
+    "title": "Go Microservices Engineer",
+    "company": "PayStream",
+    "location": "Pune, India",
+    "url": "https://example.com/jobs/job-016",
+    "description": "Build low-latency payment processing services in Go, gRPC, Kafka, and CockroachDB with strict idempotency guarantees.",
+    "skills": ["Go", "gRPC", "Kafka", "PostgreSQL", "Docker", "Microservices"],
+    "source": "index"
+  },
+  {
+    "id": "job-017",
+    "title": "QA Automation Engineer",
+    "company": "TestCraft",
+    "location": "Chennai, India",
+    "url": "https://example.com/jobs/job-017",
+    "description": "Design automated UI and API test frameworks with Playwright, pytest, Postman, and GitHub Actions CI.",
+    "skills": ["Playwright", "Python", "Pytest", "REST APIs", "GitHub Actions", "QA"],
+    "source": "index"
+  },
+  {
+    "id": "job-018",
+    "title": "LLMOps & Evaluation Engineer",
+    "company": "EvalStack",
+    "location": "Remote",
+    "url": "https://example.com/jobs/job-018",
+    "description": "Build golden evaluation datasets, Langfuse trace scoring pipelines, RAGAS metrics, and automated CI quality gates for agentic LLM apps.",
+    "skills": ["Python", "Langfuse", "LangGraph", "Pytest", "GitHub Actions", "RAGAS"],
+    "source": "index"
+  },
+  {
+    "id": "job-019",
+    "title": "Rust Systems Engineer",
+    "company": "ByteVault",
+    "location": "Bengaluru, India",
+    "url": "https://example.com/jobs/job-019",
+    "description": "Implement high-performance storage engines and async network daemons in Rust using Tokio and RocksDB.",
+    "skills": ["Rust", "Tokio", "Systems Programming", "Linux", "RocksDB"],
+    "source": "index"
+  },
+  {
+    "id": "job-020",
+    "title": "Analytics Engineer (dbt & BigQuery)",
+    "company": "GrowthLoop",
+    "location": "Gurugram, India",
+    "url": "https://example.com/jobs/job-020",
+    "description": "Own self-serve BI data models in dbt, BigQuery, and Looker. Partner with product teams on funnel and retention metrics.",
+    "skills": ["SQL", "dbt", "BigQuery", "Looker", "Data Modeling"],
+    "source": "index"
+  },
+  {
+    "id": "job-021",
+    "title": "Java Spring Boot Developer",
+    "company": "CoreBank Tech",
+    "location": "Hyderabad, India",
+    "url": "https://example.com/jobs/job-021",
+    "description": "Develop enterprise banking APIs in Java 21, Spring Boot, Hibernate, Oracle SQL, and Apache Kafka.",
+    "skills": ["Java", "Spring Boot", "Kafka", "SQL", "Hibernate", "Docker"],
+    "source": "index"
+  },
+  {
+    "id": "job-022",
+    "title": "Flutter Cross-Platform Developer",
+    "company": "TripMate",
+    "location": "Remote",
+    "url": "https://example.com/jobs/job-022",
+    "description": "Build iOS and Android travel booking apps in Flutter and Dart with Bloc state management and Firebase.",
+    "skills": ["Flutter", "Dart", "Firebase", "REST APIs", "Mobile"],
+    "source": "index"
+  },
+  {
+    "id": "job-023",
+    "title": "NLP & Search Relevance Engineer",
+    "company": "QueryWise",
+    "location": "Bengaluru, India",
+    "url": "https://example.com/jobs/job-023",
+    "description": "Improve hybrid lexical and dense vector search using Elasticsearch, Qdrant, BM25, and cross-encoder reranking.",
+    "skills": ["Python", "Elasticsearch", "Qdrant", "NLP", "BM25", "Embeddings"],
+    "source": "index"
+  },
+  {
+    "id": "job-024",
+    "title": "Cloud Security Architect",
+    "company": "AegisCloud",
+    "location": "Mumbai, India",
+    "url": "https://example.com/jobs/job-024",
+    "description": "Design IAM policies, zero-trust VPC architectures, KMS encryption, and compliance automation across AWS and GCP.",
+    "skills": ["AWS", "GCP", "IAM", "Terraform", "Cloud Security", "Zero Trust"],
+    "source": "index"
+  },
+  {
+    "id": "job-025",
+    "title": "Node.js Backend Engineer",
+    "company": "ChatFlow",
+    "location": "Noida, India",
+    "url": "https://example.com/jobs/job-025",
+    "description": "Build real-time WebSocket messaging APIs with Node.js, NestJS, TypeScript, Redis Pub/Sub, and MongoDB.",
+    "skills": ["Node.js", "TypeScript", "NestJS", "WebSockets", "Redis", "MongoDB"],
+    "source": "index"
+  },
+  {
+    "id": "job-026",
+    "title": "MCP & Tooling Integration Engineer",
+    "company": "AgenticWorks",
+    "location": "Remote",
+    "url": "https://example.com/jobs/job-026",
+    "description": "Build Model Context Protocol (MCP) servers in Python using FastMCP, integrate external APIs into LangGraph agents, and enforce Pydantic input validation.",
+    "skills": ["Python", "MCP", "FastMCP", "LangGraph", "Pydantic", "FastAPI"],
+    "source": "index"
+  },
+  {
+    "id": "job-027",
+    "title": "Database Reliability Engineer",
+    "company": "DataVault",
+    "location": "Pune, India",
+    "url": "https://example.com/jobs/job-027",
+    "description": "Manage high-availability PostgreSQL clusters, replication, query tuning, vacuuming, and automated backups.",
+    "skills": ["PostgreSQL", "Linux", "SQL", "Terraform", "Performance Tuning"],
+    "source": "index"
+  },
+  {
+    "id": "job-028",
+    "title": "Vue.js Frontend Developer",
+    "company": "DesignDesk",
+    "location": "Chennai, India",
+    "url": "https://example.com/jobs/job-028",
+    "description": "Build collaborative SaaS dashboards using Vue 3, Pinia, TypeScript, and Tailwind CSS.",
+    "skills": ["Vue.js", "TypeScript", "Pinia", "Tailwind CSS", "JavaScript"],
+    "source": "index"
+  },
+  {
+    "id": "job-029",
+    "title": "Embedded C++ Firmware Engineer",
+    "company": "VoltDrive",
+    "location": "Bengaluru, India",
+    "url": "https://example.com/jobs/job-029",
+    "description": "Write real-time RTOS firmware in C++ and C for EV battery management systems over CAN bus.",
+    "skills": ["C++", "C", "RTOS", "Embedded Systems", "CAN Bus"],
+    "source": "index"
+  },
+  {
+    "id": "job-030",
+    "title": "Product Data Analyst",
+    "company": "MetricWave",
+    "location": "Gurugram, India",
+    "url": "https://example.com/jobs/job-030",
+    "description": "Run A/B experiments, SQL cohort analyses, and Tableau dashboards to guide product roadmap decisions.",
+    "skills": ["SQL", "Python", "Tableau", "A/B Testing", "Statistics"],
+    "source": "index"
+  },
+  {
+    "id": "job-031",
+    "title": "FastAPI & Async Python Developer",
+    "company": "APIHub",
+    "location": "Remote",
+    "url": "https://example.com/jobs/job-031",
+    "description": "Build async Python APIs with FastAPI, httpx, SQLAlchemy, and Pydantic. Package services with Docker Compose and write unit tests in pytest.",
+    "skills": ["Python", "FastAPI", "httpx", "Pydantic", "Docker", "Pytest"],
+    "source": "index"
+  },
+  {
+    "id": "job-032",
+    "title": "Blockchain Smart Contract Engineer",
+    "company": "ChainBridge",
+    "location": "Remote",
+    "url": "https://example.com/jobs/job-032",
+    "description": "Write and audit Solidity smart contracts using Foundry and Hardhat with gas optimization and formal verification.",
+    "skills": ["Solidity", "Foundry", "Hardhat", "Ethereum", "Smart Contracts"],
+    "source": "index"
+  },
+  {
+    "id": "job-033",
+    "title": "Salesforce CRM Developer",
+    "company": "RevOps Co",
+    "location": "Hyderabad, India",
+    "url": "https://example.com/jobs/job-033",
+    "description": "Customize Salesforce Sales Cloud using Apex, Lightning Web Components (LWC), SOQL, and Flow automation.",
+    "skills": ["Salesforce", "Apex", "LWC", "SOQL"],
+    "source": "index"
+  },
+  {
+    "id": "job-034",
+    "title": "Generative AI Solutions Architect",
+    "company": "NovaCloud",
+    "location": "Bengaluru, India",
+    "url": "https://example.com/jobs/job-034",
+    "description": "Design enterprise LLM architectures combining Groq/Gemini inference, vector databases like Qdrant, guardrails, and observability.",
+    "skills": ["Python", "LangGraph", "Qdrant", "Langfuse", "Docker", "System Design"],
+    "source": "index"
+  },
+  {
+    "id": "job-035",
+    "title": "Ruby on Rails Engineer",
+    "company": "Ledgerly",
+    "location": "Mumbai, India",
+    "url": "https://example.com/jobs/job-035",
+    "description": "Build accounting web workflows in Ruby on Rails, Sidekiq, PostgreSQL, and RSpec.",
+    "skills": ["Ruby", "Ruby on Rails", "PostgreSQL", "Sidekiq", "RSpec"],
+    "source": "index"
+  },
+  {
+    "id": "job-036",
+    "title": "AWS Serverless Engineer",
+    "company": "EventGrid",
+    "location": "Pune, India",
+    "url": "https://example.com/jobs/job-036",
+    "description": "Develop event-driven backends with AWS Lambda, API Gateway, DynamoDB, SQS, and CDK in Python and TypeScript.",
+    "skills": ["AWS", "AWS Lambda", "DynamoDB", "Python", "TypeScript", "CDK"],
+    "source": "index"
+  },
+  {
+    "id": "job-037",
+    "title": "Speech & Audio ML Engineer",
+    "company": "VoiceCraft",
+    "location": "Remote",
+    "url": "https://example.com/jobs/job-037",
+    "description": "Fine-tune Whisper ASR and neural TTS models in PyTorch for low-latency multilingual voice agents.",
+    "skills": ["Python", "PyTorch", "ASR", "TTS", "Audio Processing"],
+    "source": "index"
+  },
+  {
+    "id": "job-038",
+    "title": "Technical Writer (Developer Docs)",
+    "company": "DevDocs IO",
+    "location": "Remote",
+    "url": "https://example.com/jobs/job-038",
+    "description": "Author API references, SDK quickstarts, OpenAPI specs, and architecture tutorials for cloud developer tools.",
+    "skills": ["Technical Writing", "OpenAPI", "Markdown", "Git", "REST APIs"],
+    "source": "index"
+  },
+  {
+    "id": "job-039",
+    "title": "C# .NET Core Backend Engineer",
+    "company": "HealthBridge",
+    "location": "Chennai, India",
+    "url": "https://example.com/jobs/job-039",
+    "description": "Build healthcare interoperability services in C#, .NET 8, Entity Framework Core, SQL Server, and Azure.",
+    "skills": ["C#", ".NET", "SQL Server", "Azure", "REST APIs"],
+    "source": "index"
+  },
+  {
+    "id": "job-040",
+    "title": "Graph & Knowledge Base Engineer",
+    "company": "OntoLink",
+    "location": "Bengaluru, India",
+    "url": "https://example.com/jobs/job-040",
+    "description": "Model entity graphs in Neo4j and combine graph traversal with Qdrant vector search for GraphRAG.",
+    "skills": ["Python", "Neo4j", "Qdrant", "GraphRAG", "Cypher"],
+    "source": "index"
+  },
+  {
+    "id": "job-041",
+    "title": "Staff Platform Engineer",
+    "company": "InfraScale",
+    "location": "Bengaluru, India",
+    "url": "https://example.com/jobs/job-041",
+    "description": "Architect internal developer platforms, CI/CD templates, container security scanning, and multi-region observability.",
+    "skills": [],
+    "source": "index"
+  },
+  {
+    "id": "job-042",
+    "title": "Junior Python Automation Engineer",
+    "company": "FlowOps",
+    "location": "Noida, India",
+    "url": "https://example.com/jobs/job-042",
+    "description": "Write Python scripts, FastAPI webhooks, and pytest integration tests to automate internal back-office workflows.",
+    "skills": ["Python", "FastAPI", "Pytest", "Git", "REST APIs"],
+    "source": "index"
+  },
+  {
+    "id": "job-043",
+    "title": "BI & PowerBI Developer",
+    "company": "InsightCorp",
+    "location": "Gurugram, India",
+    "url": "https://example.com/jobs/job-043",
+    "description": "Create executive financial dashboards in PowerBI, DAX, and Azure Synapse SQL.",
+    "skills": ["PowerBI", "DAX", "SQL", "Azure"],
+    "source": "index"
+  },
+  {
+    "id": "job-044",
+    "title": "Distributed Systems Engineer (Kafka)",
+    "company": "PulseStream",
+    "location": "Hyderabad, India",
+    "url": "https://example.com/jobs/job-044",
+    "description": "Build fault-tolerant event streaming platforms using Kafka, Flink, Java, and Kubernetes.",
+    "skills": ["Kafka", "Apache Flink", "Java", "Kubernetes", "Distributed Systems"],
+    "source": "index"
+  },
+  {
+    "id": "job-045",
+    "title": "UI/UX Design Engineer",
+    "company": "PixelFlow",
+    "location": "Remote",
+    "url": "https://example.com/jobs/job-045",
+    "description": "Bridge Figma design systems and production React/CSS components with Storybook and Motion.",
+    "skills": ["Figma", "React", "CSS", "TypeScript", "Design Systems"],
+    "source": "index"
+  },
+  {
+    "id": "job-046",
+    "title": "Quantum & Scientific Computing Engineer",
+    "company": "QSim Labs",
+    "location": "Bengaluru, India",
+    "url": "https://example.com/jobs/job-046",
+    "description": "Develop numerical simulation solvers in Python, NumPy, SciPy, and Cython.",
+    "skills": ["Python", "NumPy", "SciPy", "Linear Algebra"],
+    "source": "index"
+  },
+  {
+    "id": "job-047",
+    "title": "PHP Laravel Full-Stack Developer",
+    "company": "MerchantHub",
+    "location": "Pune, India",
+    "url": "https://example.com/jobs/job-047",
+    "description": "Maintain merchant portals in PHP 8, Laravel, MySQL, Redis, and Vue.js.",
+    "skills": ["PHP", "Laravel", "MySQL", "Redis", "Vue.js"],
+    "source": "index"
+  },
+  {
+    "id": "job-048",
+    "title": "AI Agent Quality & Red-Teaming Engineer",
+    "company": "SafeAgent AI",
+    "location": "Remote",
+    "url": "https://example.com/jobs/job-048",
+    "description": "Test LLM agents against prompt injection, hallucination, and tool-use failures using automated pytest evals and Langfuse.",
+    "skills": ["Python", "Langfuse", "Pytest", "Prompt Injection", "LLM Evaluation"],
+    "source": "index"
+  },
+  {
+    "id": "job-049",
+    "title": "Linux Kernel & Networking Engineer",
+    "company": "PacketCore",
+    "location": "Bengaluru, India",
+    "url": "https://example.com/jobs/job-049",
+    "description": "Optimize eBPF packet filtering, TCP/IP stack performance, and C networking daemons on Linux.",
+    "skills": ["C", "Linux", "eBPF", "Networking", "TCP/IP"],
+    "source": "index"
+  },
+  {
+    "id": "job-050",
+    "title": "GraphQL & API Gateway Engineer",
+    "company": "MeshAPI",
+    "location": "Remote",
+    "url": "https://example.com/jobs/job-050",
+    "description": "Build federated GraphQL schemas, rate-limiting proxies, and schema registries in TypeScript and Node.js.",
+    "skills": [],
+    "source": "index"
+  }
+]

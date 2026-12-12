@@ -1,0 +1,16 @@
+Ishak Sharma
+Backend & AI Engineer | Bengaluru, India
+
+Summary:
+Software engineer with 3 years of experience building Python microservices, FastAPI APIs, RAG pipelines, and LangGraph agentic workflows.
+
+Skills:
+Python, FastAPI, LangChain, LangGraph, Qdrant, Docker, PostgreSQL, Redis, Pytest, GitHub Actions, Pydantic, REST APIs
+
+Experience:
+- Built an LLM-powered customer support triage agent using LangGraph, FastAPI, and Qdrant vector search, reducing manual ticket routing by 40%.
+- Designed async Python data ingestion services with Pydantic validation, Docker, and GitHub Actions CI/CD.
+
+Projects:
+- Job-Search Copilot: Multi-provider LLM workflow with MCP tool integration, Qdrant semantic search, and Langfuse observability.
+- DocQA RAG Engine: Hybrid dense + BM25 retrieval service over technical documentation using FastAPI and PostgreSQL.
