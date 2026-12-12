@@ -1,4 +1,4 @@
-"""LangGraph workflow, node wrappers, SQLite checkpointing, and CLI runner."""
+"""LangGraph workflow with branching, retries, fallback, human approval interrupt, and SQLite checkpoints."""
 
 from __future__ import annotations
 
@@ -11,8 +11,10 @@ from typing import Any
 
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
+from langgraph.types import Command, interrupt
 
 from app.observability import create_langfuse_handler
+from app.retrieval import load_sample_jobs
 from app.state import GapAnalysis, GraphState, Job, ResumeProfile, ToolError
 from app.tools import (
     draft_summary,
@@ -23,6 +25,7 @@ from app.tools import (
 
 CHECKPOINTS_DB = Path(__file__).resolve().parent.parent / "checkpoints.db"
 DEFAULT_RESUME_PATH = Path(__file__).resolve().parent.parent / "data" / "sample_resume.txt"
+MAX_FETCH_ATTEMPTS = 2
 
 
 def _append_path(state: GraphState, node_name: str) -> list[str]:
@@ -31,6 +34,37 @@ def _append_path(state: GraphState, node_name: str) -> list[str]:
 
 def _append_error(state: GraphState, msg: str) -> list[str]:
     return [*(state.get("errors") or []), msg]
+
+
+def fetch_jobs_from_source(
+    query: str,
+    location: str | None = None,
+    limit: int = 5,
+) -> list[dict[str, Any]]:
+    """Fetch jobs from local dataset (replaced by MCP search_jobs in Phase 6)."""
+    tokens = [t.lower() for t in query.split() if len(t) > 1]
+    loc_lower = (location or "").strip().lower()
+    jobs = load_sample_jobs()
+
+    scored: list[tuple[int, dict[str, Any]]] = []
+    for job in jobs:
+        haystack = " ".join(
+            [
+                job.get("title", ""),
+                job.get("description", ""),
+                " ".join(job.get("skills") or []),
+                job.get("location", ""),
+            ]
+        ).lower()
+        hits = sum(1 for tok in tokens if tok in haystack)
+        if loc_lower and loc_lower not in job.get("location", "").lower():
+            continue
+        if hits > 0 or not tokens:
+            item = {**job, "source": "mcp"}
+            scored.append((hits, item))
+
+    scored.sort(key=lambda pair: pair[0], reverse=True)
+    return [item for _, item in scored[:limit]]
 
 
 def parse_resume_node(state: GraphState) -> dict[str, Any]:
@@ -49,6 +83,30 @@ def parse_resume_node(state: GraphState) -> dict[str, Any]:
         return {
             "profile": None,
             "errors": _append_error(state, f"parse_resume: {type(exc).__name__}: {exc}"),
+            "path_taken": path,
+        }
+
+
+def fetch_jobs_node(state: GraphState) -> dict[str, Any]:
+    """Fetch jobs and increment attempts counter (retried up to MAX_FETCH_ATTEMPTS)."""
+    path = _append_path(state, "fetch_jobs")
+    attempts = int(state.get("attempts") or 0) + 1
+    try:
+        query = (state.get("query") or "").strip()
+        if not query and state.get("profile"):
+            roles = state["profile"].get("roles") or []
+            skills = state["profile"].get("skills") or []
+            query = " ".join([*roles, *skills[:5]]).strip()
+        fetched = fetch_jobs_from_source(
+            query=query or "software engineer",
+            location=state.get("location"),
+        )
+        return {"jobs": fetched, "attempts": attempts, "path_taken": path}
+    except Exception as exc:
+        return {
+            "jobs": list(state.get("jobs") or []),
+            "attempts": attempts,
+            "errors": _append_error(state, f"fetch_jobs: {type(exc).__name__}: {exc}"),
             "path_taken": path,
         }
 
@@ -180,6 +238,57 @@ def draft_node(state: GraphState) -> dict[str, Any]:
         }
 
 
+def human_approval_node(state: GraphState) -> dict[str, Any]:
+    """Pause via LangGraph interrupt() for human approval of the draft."""
+    path = _append_path(state, "human_approval")
+    decision = interrupt(
+        {
+            "question": "Approve tailored draft summary?",
+            "draft": state.get("draft"),
+            "top_match": (state.get("matches") or [None])[0],
+        }
+    )
+    approved = bool(
+        decision.get("approved") if isinstance(decision, dict) else decision
+    )
+    if approved:
+        return {"approved": True, "path_taken": path}
+    return {
+        "approved": False,
+        "draft": "Draft rejected by user; no further action taken.",
+        "path_taken": path,
+    }
+
+
+def fallback_node(state: GraphState) -> dict[str, Any]:
+    """End the run cleanly with a structured failure message."""
+    path = _append_path(state, "fallback")
+    errors = state.get("errors") or []
+    reason = errors[-1] if errors else "No matching jobs or valid profile available."
+    return {
+        "approved": False,
+        "draft": f"Workflow ended in fallback: {reason}",
+        "path_taken": path,
+    }
+
+
+# --- Routing functions (Section 7) ---
+
+
+def route_after_parse(state: GraphState) -> str:
+    """If profile is present go to fetch_jobs, else fallback."""
+    return "fetch_jobs" if state.get("profile") else "fallback"
+
+
+def route_after_fetch(state: GraphState) -> str:
+    """If jobs found go to retrieve_similar; retry up to 2 attempts; else fallback."""
+    if state.get("jobs"):
+        return "retrieve_similar"
+    if int(state.get("attempts") or 0) < MAX_FETCH_ATTEMPTS:
+        return "fetch_jobs"
+    return "fallback"
+
+
 def get_sqlite_checkpointer(db_path: Path | str = CHECKPOINTS_DB) -> SqliteSaver:
     """Create a SqliteSaver backed by a local SQLite database file."""
     conn = sqlite3.connect(str(db_path), check_same_thread=False)
@@ -187,22 +296,57 @@ def get_sqlite_checkpointer(db_path: Path | str = CHECKPOINTS_DB) -> SqliteSaver
 
 
 def build_graph(checkpointer: Any | None = None) -> Any:
-    """Build and compile the linear Phase 4 LangGraph workflow."""
+    """Build and compile the Phase 5 branching LangGraph workflow."""
     builder = StateGraph(GraphState)
     builder.add_node("parse_resume", parse_resume_node)
+    builder.add_node("fetch_jobs", fetch_jobs_node)
     builder.add_node("retrieve_similar", retrieve_similar_node)
     builder.add_node("score", score_node)
     builder.add_node("gap_analysis", gap_analysis_node)
     builder.add_node("draft_summary", draft_node)
+    builder.add_node("human_approval", human_approval_node)
+    builder.add_node("fallback", fallback_node)
 
     builder.add_edge(START, "parse_resume")
-    builder.add_edge("parse_resume", "retrieve_similar")
+    builder.add_conditional_edges(
+        "parse_resume",
+        route_after_parse,
+        {"fetch_jobs": "fetch_jobs", "fallback": "fallback"},
+    )
+    builder.add_conditional_edges(
+        "fetch_jobs",
+        route_after_fetch,
+        {
+            "retrieve_similar": "retrieve_similar",
+            "fetch_jobs": "fetch_jobs",
+            "fallback": "fallback",
+        },
+    )
     builder.add_edge("retrieve_similar", "score")
     builder.add_edge("score", "gap_analysis")
     builder.add_edge("gap_analysis", "draft_summary")
-    builder.add_edge("draft_summary", END)
+    builder.add_edge("draft_summary", "human_approval")
+    builder.add_edge("human_approval", END)
+    builder.add_edge("fallback", END)
 
     return builder.compile(checkpointer=checkpointer)
+
+
+def _langfuse_config(thread_id: str) -> dict[str, Any]:
+    callbacks = []
+    if os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY"):
+        callbacks.append(
+            create_langfuse_handler(
+                session_id=thread_id,
+                trace_name="analyze_run",
+                tags=[os.getenv("APP_ENV", "dev")],
+                metadata={"environment": os.getenv("APP_ENV", "dev")},
+            )
+        )
+    config: dict[str, Any] = {"configurable": {"thread_id": thread_id}}
+    if callbacks:
+        config["callbacks"] = callbacks
+    return config
 
 
 def run_graph(
@@ -212,7 +356,7 @@ def run_graph(
     location: str | None = None,
     db_path: Path | str = CHECKPOINTS_DB,
 ) -> GraphState:
-    """Execute the graph end-to-end with SQLite checkpointing and Langfuse tracing."""
+    """Start a graph run (pauses at human_approval interrupt on happy path)."""
     checkpointer = get_sqlite_checkpointer(db_path)
     graph = build_graph(checkpointer=checkpointer)
 
@@ -232,30 +376,32 @@ def run_graph(
         "path_taken": [],
     }
 
-    callbacks = []
-    if os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY"):
-        callbacks.append(
-            create_langfuse_handler(
-                session_id=thread_id,
-                trace_name="analyze_run",
-                tags=[os.getenv("APP_ENV", "dev")],
-                metadata={"environment": os.getenv("APP_ENV", "dev")},
-            )
-        )
-
-    config: dict[str, Any] = {"configurable": {"thread_id": thread_id}}
-    if callbacks:
-        config["callbacks"] = callbacks
-
+    config = _langfuse_config(thread_id)
     result = graph.invoke(initial_state, config=config)
-    for cb in callbacks:
+    for cb in config.get("callbacks", []):
+        if hasattr(cb, "flush"):
+            cb.flush()
+    return result
+
+
+def resume_approval(
+    thread_id: str,
+    approved: bool,
+    db_path: Path | str = CHECKPOINTS_DB,
+) -> GraphState:
+    """Resume a paused graph run at human_approval with approved=True/False."""
+    checkpointer = get_sqlite_checkpointer(db_path)
+    graph = build_graph(checkpointer=checkpointer)
+    config = _langfuse_config(thread_id)
+    result = graph.invoke(Command(resume={"approved": approved}), config=config)
+    for cb in config.get("callbacks", []):
         if hasattr(cb, "flush"):
             cb.flush()
     return result
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run Job-Search Copilot linear graph")
+    parser = argparse.ArgumentParser(description="Run Job-Search Copilot branching graph")
     parser.add_argument("--thread-id", default="cli-thread-1", help="Checkpoint thread id")
     parser.add_argument(
         "--resume-file",
@@ -267,15 +413,26 @@ def main() -> None:
         default="Python LangGraph FastAPI AI engineer",
         help="Job search query",
     )
+    parser.add_argument(
+        "--approve",
+        choices=["yes", "no"],
+        default=None,
+        help="Optional immediate approval decision after interrupt",
+    )
     args = parser.parse_args()
 
     resume_text = Path(args.resume_file).read_text(encoding="utf-8")
-    final_state = run_graph(
+    state = run_graph(
         resume_text=resume_text,
         query=args.query,
         thread_id=args.thread_id,
     )
-    print(json.dumps(final_state, indent=2, ensure_ascii=False))
+    if args.approve is not None and "__interrupt__" in state:
+        state = resume_approval(
+            thread_id=args.thread_id,
+            approved=(args.approve == "yes"),
+        )
+    print(json.dumps(state, indent=2, default=str, ensure_ascii=False))
 
 
 if __name__ == "__main__":
