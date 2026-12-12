@@ -6,7 +6,7 @@
 | 1 | LLM layer with fallback | Done | `phase-1-pass` | Groq, Gemini, OpenRouter all answered live; broken primary fallback + structured output + 8 pytest passed |
 | 2 | Data and retrieval | Done | `phase-2-pass` | 50 synthetic jobs indexed in Qdrant (`BAAI/bge-small-en-v1.5`); 5/5 resume snippets matched #1 (`0.789-0.823`), gibberish `0.591`; 11 pytest passed |
 | 3 | Typed tools | Done | `phase-3-pass` | `state.py`, `prompts/*_v1.txt`, `tools.py` (4 typed tools, repair retry, groundedness, `ToolError`); live + 16 pytest passed |
-| 4 | Linear LangGraph | Pending | | |
+| 4 | Linear LangGraph | Done | `phase-4-pass` | `app/graph.py` with `SqliteSaver` (`checkpoints.db`); 3 consecutive live runs + checkpoints + 17 pytest passed |
 | 5 | Branching, retries, fallback and approval | Pending | | |
 | 6 | MCP server and client | Pending | | |
 | 7 | FastAPI wrapper | Pending | | |
