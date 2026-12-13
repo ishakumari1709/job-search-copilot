@@ -40,7 +40,6 @@ jobs:
           pytest -v
 
       - name: Run fast evaluation & threshold gate
-        if: ${{ secrets.GROQ_API_KEY != '' || secrets.GOOGLE_API_KEY != '' || secrets.OPENROUTER_API_KEY != '' }}
         env:
           APP_ENV: ci
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -50,6 +49,10 @@ jobs:
           LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
           LANGFUSE_HOST: ${{ secrets.LANGFUSE_HOST }}
         run: |
+          if [ -z "$GROQ_API_KEY$GOOGLE_API_KEY$OPENROUTER_API_KEY" ]; then
+            echo "No LLM API key secrets configured; skipping live eval."
+            exit 0
+          fi
           LIMIT="${{ github.event.inputs.eval_limit || '10' }}"
           python -m eval.run_eval --limit "$LIMIT" --sleep 1.0 --output eval/report.json
           python -m eval.check_thresholds --report eval/report.json
