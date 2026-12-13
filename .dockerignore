@@ -1,0 +1,15 @@
+.venv/
+.env
+.env.*
+!.env.example
+.git/
+.github/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+qdrant_data/
+checkpoints_data/
+checkpoints.db*
+data/cache/
+eval/report.json
+eval/baseline_report.json

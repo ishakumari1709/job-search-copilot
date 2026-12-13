@@ -13,6 +13,7 @@ __pycache__/
 
 # Local data & state
 qdrant_data/
+checkpoints_data/
 checkpoints.db
 checkpoints.db-shm
 checkpoints.db-wal

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+from contextlib import asynccontextmanager
 from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException
@@ -14,11 +16,29 @@ from app.graph import (
     resume_approval,
     run_graph,
 )
+from app.retrieval import DEFAULT_COLLECTION, get_qdrant_client, index_jobs
+
+
+def ensure_qdrant_indexed() -> None:
+    """Index sample_jobs.json into Qdrant if QDRANT_URL is set and collection is missing."""
+    if not os.getenv("QDRANT_URL", "").strip():
+        return
+    client = get_qdrant_client()
+    if not client.collection_exists(DEFAULT_COLLECTION):
+        index_jobs(client=client, collection_name=DEFAULT_COLLECTION)
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    ensure_qdrant_indexed()
+    yield
+
 
 app = FastAPI(
     title="Job-Search Copilot API",
-    version="0.7.0",
+    version="0.10.0",
     description="LangGraph + MCP + Qdrant + Langfuse job-search analysis API with human-in-the-loop approval.",
+    lifespan=lifespan,
 )
 
 

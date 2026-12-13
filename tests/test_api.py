@@ -17,6 +17,17 @@ def test_health_endpoint() -> None:
     assert resp.json() == {"status": "ok"}
 
 
+def test_ensure_qdrant_indexed_when_url_set(monkeypatch) -> None:
+    monkeypatch.setenv("QDRANT_URL", "http://qdrant:6333")
+    with (
+        patch("app.main.get_qdrant_client") as mock_get,
+        patch("app.main.index_jobs") as mock_index,
+    ):
+        mock_get.return_value.collection_exists.return_value = False
+        api_main.ensure_qdrant_indexed()
+        mock_index.assert_called_once()
+
+
 def test_invalid_payloads_return_4xx() -> None:
     # Too short resume_text
     r1 = client.post(

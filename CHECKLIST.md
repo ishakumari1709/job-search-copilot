@@ -12,5 +12,5 @@
 | 7 | FastAPI wrapper | Done | `phase-7-pass` | `app/main.py` (`/health`, `/analyze`, `/approve` with size caps & 4xx errors); live e2e + 26 pytest passed |
 | 8 | Evaluation and monitoring | Done | `phase-8-pass` | 30-case `eval/golden.json`, `eval/run_eval.py`, `eval/check_thresholds.py`, `draft_v1` baseline vs `draft_v2` (`routing=1.0`, `groundedness=1.0`, `task_success=1.0`), 29 pytest passed |
 | 9 | CI quality gate | Done | `phase-9-pass` | `.github/workflows/ci.yml` (`pytest`, 10-case eval, threshold gate, pip cache, secrets); red/green gate + 29 pytest (`APP_ENV=ci`) passed |
-| 10 | Docker | Pending | | |
+| 10 | Docker | Done | `phase-10-pass` | `Dockerfile`, `.dockerignore`, `docker-compose.yml`, `QDRANT_URL` auto-indexing, `CHECKPOINTS_DB` env; 30 pytest passed (`docker` CLI not installed on host) |
 | 11 | Polish and publish | Pending | | |

@@ -23,7 +23,12 @@ from app.tools import (
     score_match,
 )
 
-CHECKPOINTS_DB = Path(__file__).resolve().parent.parent / "checkpoints.db"
+CHECKPOINTS_DB = Path(
+    os.getenv(
+        "CHECKPOINTS_DB",
+        str(Path(__file__).resolve().parent.parent / "checkpoints.db"),
+    )
+)
 DEFAULT_RESUME_PATH = Path(__file__).resolve().parent.parent / "data" / "sample_resume.txt"
 MAX_FETCH_ATTEMPTS = 2
 
@@ -276,7 +281,9 @@ def route_after_fetch(state: GraphState) -> str:
 
 def get_sqlite_checkpointer(db_path: Path | str = CHECKPOINTS_DB) -> SqliteSaver:
     """Create a SqliteSaver backed by a local SQLite database file."""
-    conn = sqlite3.connect(str(db_path), check_same_thread=False)
+    target = Path(db_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(str(target), check_same_thread=False)
     return SqliteSaver(conn)
 
 
