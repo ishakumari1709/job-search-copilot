@@ -28,6 +28,21 @@ flowchart TD
 
 ---
 
+## Tech Stack
+
+| Layer | Technologies |
+| --- | --- |
+| **Language & API** | Python 3.10+ / 3.11, FastAPI, Uvicorn, Pydantic v2, `httpx`, `tenacity` |
+| **Agent Orchestration** | LangGraph, `langgraph-checkpoint-sqlite` (SQLite), LangChain Core |
+| **LLMs (Free-Tier Fallback)** | Groq (`openai/gpt-oss-120b`), Google Gemini (`gemini-3.5-flash-lite`), OpenRouter (`nvidia/nemotron-3.5-lightning:free`) |
+| **Retrieval & Embeddings** | `sentence-transformers` (`BAAI/bge-small-en-v1.5`), Qdrant (local & Docker), optional Cross-Encoder reranking |
+| **Tool Integration (MCP)** | `mcp` Python SDK (`FastMCP`), `langchain-mcp-adapters` (`MultiServerMCPClient`) |
+| **LLMOps & Observability** | Langfuse v4 (OpenTelemetry traces, spans, prompt versions, eval scores) |
+| **Testing, Eval & CI** | `pytest`, custom 30-case golden eval runner & threshold gate, GitHub Actions |
+| **Packaging** | Docker (`python:3.11-slim`), Docker Compose |
+
+---
+
 ## Quick Start
 
 ### 1. Clone & configure `.env`
