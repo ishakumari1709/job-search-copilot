@@ -39,23 +39,15 @@ def test_create_langfuse_handler_passes_metadata(
     monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "pk-test")
     monkeypatch.setenv("LANGFUSE_SECRET_KEY", "sk-test")
 
-    fake_module = ModuleType("langfuse.callback")
+    fake_module = ModuleType("langfuse.langchain")
     mock_handler_cls = MagicMock()
     fake_module.CallbackHandler = mock_handler_cls  # type: ignore[attr-defined]
 
-    with patch.dict(sys.modules, {"langfuse.callback": fake_module}):
+    with patch.dict(sys.modules, {"langfuse.langchain": fake_module}):
         create_langfuse_handler(
             session_id="thread-123",
             trace_name="analyze_run",
             tags=["dev"],
             metadata={"prompt_version": "v1"},
         )
-        mock_handler_cls.assert_called_once_with(
-            public_key="pk-test",
-            secret_key="sk-test",
-            host="https://cloud.langfuse.com",
-            session_id="thread-123",
-            trace_name="analyze_run",
-            tags=["dev"],
-            metadata={"prompt_version": "v1"},
-        )
+        mock_handler_cls.assert_called_once_with(public_key="pk-test")

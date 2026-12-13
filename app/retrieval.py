@@ -113,17 +113,8 @@ def log_retrieval_span(
         from app.observability import get_langfuse_client
 
         lf = get_langfuse_client()
-        if trace_id:
-            lf.span(
-                trace_id=trace_id,
-                name="qdrant_retrieval",
-                input={"query": query, "reranked": reranked},
-                output={"top_k_ids": top_k_ids, "scores": scores},
-            )
-        else:
-            trace = lf.trace(name="qdrant_retrieval", input={"query": query})
-            trace.span(
-                name="qdrant_search",
+        with lf.start_as_current_observation(as_type="span", name="qdrant_retrieval") as span:
+            span.update(
                 input={"query": query, "reranked": reranked},
                 output={"top_k_ids": top_k_ids, "scores": scores},
             )

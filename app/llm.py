@@ -24,7 +24,11 @@ from tenacity import (
     wait_exponential,
 )
 
-from app.observability import create_langfuse_handler
+from app.observability import (
+    create_langfuse_handler,
+    get_langfuse_client,
+    langfuse_run_metadata,
+)
 
 load_dotenv()
 
@@ -379,8 +383,18 @@ def invoke_llm(
             metadata=metadata,
         )
         config["callbacks"] = [handler]
+        config["metadata"] = langfuse_run_metadata(
+            session_id=session_id,
+            tags=tags,
+            metadata=metadata,
+        )
 
     result = invoke_with_retry(chain, prompt_input, config=config)
+    if config.get("callbacks"):
+        try:
+            get_langfuse_client().flush()
+        except Exception:
+            pass
 
     if use_cache and _cache_enabled():
         _write_cache(key, result)

@@ -14,7 +14,11 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
 from app.mcp_client import fetch_jobs_via_mcp
-from app.observability import create_langfuse_handler
+from app.observability import (
+    create_langfuse_handler,
+    get_langfuse_client,
+    langfuse_run_metadata,
+)
 from app.state import GapAnalysis, GraphState, Job, ResumeProfile, ToolError
 from app.tools import (
     draft_summary,
@@ -326,19 +330,25 @@ def build_graph(checkpointer: Any | None = None) -> Any:
 
 def _langfuse_config(thread_id: str) -> dict[str, Any]:
     callbacks = []
-    if os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY"):
-        callbacks.append(
-            create_langfuse_handler(
-                session_id=thread_id,
-                trace_name="analyze_run",
-                tags=[os.getenv("APP_ENV", "dev")],
-                metadata={"environment": os.getenv("APP_ENV", "dev")},
-            )
-        )
     config: dict[str, Any] = {"configurable": {"thread_id": thread_id}}
-    if callbacks:
+    if os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY"):
+        env = os.getenv("APP_ENV", "dev")
+        callbacks.append(create_langfuse_handler(session_id=thread_id, trace_name="analyze_run", tags=[env]))
         config["callbacks"] = callbacks
+        config["metadata"] = langfuse_run_metadata(
+            session_id=thread_id,
+            tags=[env],
+            metadata={"environment": env},
+        )
     return config
+
+
+def _flush_langfuse() -> None:
+    if os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY"):
+        try:
+            get_langfuse_client().flush()
+        except Exception:
+            pass
 
 
 def run_graph(
@@ -370,9 +380,7 @@ def run_graph(
 
     config = _langfuse_config(thread_id)
     result = graph.invoke(initial_state, config=config)
-    for cb in config.get("callbacks", []):
-        if hasattr(cb, "flush"):
-            cb.flush()
+    _flush_langfuse()
     if hasattr(checkpointer, "conn") and checkpointer.conn is not None:
         checkpointer.conn.close()
     return result
@@ -388,9 +396,7 @@ def resume_approval(
     graph = build_graph(checkpointer=checkpointer)
     config = _langfuse_config(thread_id)
     result = graph.invoke(Command(resume={"approved": approved}), config=config)
-    for cb in config.get("callbacks", []):
-        if hasattr(cb, "flush"):
-            cb.flush()
+    _flush_langfuse()
     if hasattr(checkpointer, "conn") and checkpointer.conn is not None:
         checkpointer.conn.close()
     return result

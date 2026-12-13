@@ -85,15 +85,18 @@ def _log_langfuse_scores(
         from app.observability import get_langfuse_client
 
         lf = get_langfuse_client()
-        trace = lf.trace(
-            name="eval_case",
-            session_id=f"eval-{case_id}",
-            tags=["eval"],
-            metadata={"case_id": case_id, "environment": os.getenv("APP_ENV", "eval")},
-        )
-        trace.score(name="routing_correct", value=routing_correct)
-        trace.score(name="groundedness", value=groundedness)
-        trace.score(name="task_success", value=task_success)
+        with lf.start_as_current_observation(as_type="span", name="eval_case") as span:
+            span.update(
+                metadata={
+                    "case_id": case_id,
+                    "session_id": f"eval-{case_id}",
+                    "environment": os.getenv("APP_ENV", "eval"),
+                }
+            )
+            trace_id = span.trace_id
+        lf.create_score(trace_id=trace_id, name="routing_correct", value=routing_correct)
+        lf.create_score(trace_id=trace_id, name="groundedness", value=groundedness)
+        lf.create_score(trace_id=trace_id, name="task_success", value=task_success)
         lf.flush()
     except Exception:
         pass
