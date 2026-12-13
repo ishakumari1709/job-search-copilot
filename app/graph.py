@@ -366,6 +366,8 @@ def run_graph(
     for cb in config.get("callbacks", []):
         if hasattr(cb, "flush"):
             cb.flush()
+    if hasattr(checkpointer, "conn") and checkpointer.conn is not None:
+        checkpointer.conn.close()
     return result
 
 
@@ -382,6 +384,8 @@ def resume_approval(
     for cb in config.get("callbacks", []):
         if hasattr(cb, "flush"):
             cb.flush()
+    if hasattr(checkpointer, "conn") and checkpointer.conn is not None:
+        checkpointer.conn.close()
     return result
 
 

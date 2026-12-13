@@ -1,0 +1,270 @@
+{
+  "metrics": {
+    "total_cases": 10,
+    "routing_accuracy": 1.0,
+    "gap_precision": 1.0,
+    "gap_recall": 1.0,
+    "groundedness": 1.0,
+    "task_success": 1.0,
+    "latency_p50_sec": 7.844,
+    "latency_p95_sec": 15.712,
+    "fallback_rate": 0.2,
+    "tool_failure_rate": 0.2
+  },
+  "cases": [
+    {
+      "id": "case-01",
+      "category": "happy",
+      "routing_correct": 1.0,
+      "groundedness": 1.0,
+      "task_success": 1.0,
+      "actual_path": [
+        "parse_resume",
+        "fetch_jobs",
+        "retrieve_similar",
+        "score",
+        "gap_analysis",
+        "draft_summary",
+        "human_approval"
+      ],
+      "expected_path": [
+        "parse_resume",
+        "fetch_jobs",
+        "retrieve_similar",
+        "score",
+        "gap_analysis",
+        "draft_summary",
+        "human_approval"
+      ],
+      "latency_sec": 21.689,
+      "errors": []
+    },
+    {
+      "id": "case-11",
+      "category": "missing_skills",
+      "routing_correct": 1.0,
+      "groundedness": 1.0,
+      "task_success": 1.0,
+      "actual_path": [
+        "parse_resume",
+        "fetch_jobs",
+        "retrieve_similar",
+        "score",
+        "gap_analysis",
+        "draft_summary",
+        "human_approval"
+      ],
+      "expected_path": [
+        "parse_resume",
+        "fetch_jobs",
+        "retrieve_similar",
+        "score",
+        "gap_analysis",
+        "draft_summary",
+        "human_approval"
+      ],
+      "latency_sec": 7.684,
+      "errors": []
+    },
+    {
+      "id": "case-21",
+      "category": "edge",
+      "routing_correct": 1.0,
+      "groundedness": 1.0,
+      "task_success": 1.0,
+      "actual_path": [
+        "parse_resume",
+        "fetch_jobs",
+        "retrieve_similar",
+        "score",
+        "gap_analysis",
+        "draft_summary",
+        "human_approval"
+      ],
+      "expected_path": [
+        "parse_resume",
+        "fetch_jobs",
+        "retrieve_similar",
+        "score",
+        "gap_analysis",
+        "draft_summary",
+        "human_approval"
+      ],
+      "latency_sec": 8.406,
+      "errors": []
+    },
+    {
+      "id": "case-26",
+      "category": "failure",
+      "routing_correct": 1.0,
+      "groundedness": 1.0,
+      "task_success": 1.0,
+      "actual_path": [
+        "parse_resume",
+        "fallback"
+      ],
+      "expected_path": [
+        "parse_resume",
+        "fallback"
+      ],
+      "latency_sec": 1.771,
+      "errors": [
+        "parse_resume: ValidationError: 1 validation error for ParseResumeInput\nresume_text\n  String should have at least 20 characters [type=string_too_short, input_value='too short', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_short"
+      ]
+    },
+    {
+      "id": "case-02",
+      "category": "happy",
+      "routing_correct": 1.0,
+      "groundedness": 1.0,
+      "task_success": 1.0,
+      "actual_path": [
+        "parse_resume",
+        "fetch_jobs",
+        "retrieve_similar",
+        "score",
+        "gap_analysis",
+        "draft_summary",
+        "human_approval"
+      ],
+      "expected_path": [
+        "parse_resume",
+        "fetch_jobs",
+        "retrieve_similar",
+        "score",
+        "gap_analysis",
+        "draft_summary",
+        "human_approval"
+      ],
+      "latency_sec": 7.787,
+      "errors": []
+    },
+    {
+      "id": "case-12",
+      "category": "missing_skills",
+      "routing_correct": 1.0,
+      "groundedness": 1.0,
+      "task_success": 1.0,
+      "actual_path": [
+        "parse_resume",
+        "fetch_jobs",
+        "retrieve_similar",
+        "score",
+        "gap_analysis",
+        "draft_summary",
+        "human_approval"
+      ],
+      "expected_path": [
+        "parse_resume",
+        "fetch_jobs",
+        "retrieve_similar",
+        "score",
+        "gap_analysis",
+        "draft_summary",
+        "human_approval"
+      ],
+      "latency_sec": 8.028,
+      "errors": []
+    },
+    {
+      "id": "case-22",
+      "category": "edge",
+      "routing_correct": 1.0,
+      "groundedness": 1.0,
+      "task_success": 1.0,
+      "actual_path": [
+        "parse_resume",
+        "fetch_jobs",
+        "retrieve_similar",
+        "score",
+        "gap_analysis",
+        "draft_summary",
+        "human_approval"
+      ],
+      "expected_path": [
+        "parse_resume",
+        "fetch_jobs",
+        "retrieve_similar",
+        "score",
+        "gap_analysis",
+        "draft_summary",
+        "human_approval"
+      ],
+      "latency_sec": 7.705,
+      "errors": []
+    },
+    {
+      "id": "case-27",
+      "category": "failure",
+      "routing_correct": 1.0,
+      "groundedness": 1.0,
+      "task_success": 1.0,
+      "actual_path": [
+        "parse_resume",
+        "fallback"
+      ],
+      "expected_path": [
+        "parse_resume",
+        "fallback"
+      ],
+      "latency_sec": 1.85,
+      "errors": [
+        "parse_resume: ValidationError: 1 validation error for ParseResumeInput\nresume_text\n  String should have at least 20 characters [type=string_too_short, input_value='   ', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_short"
+      ]
+    },
+    {
+      "id": "case-03",
+      "category": "happy",
+      "routing_correct": 1.0,
+      "groundedness": 1.0,
+      "task_success": 1.0,
+      "actual_path": [
+        "parse_resume",
+        "fetch_jobs",
+        "retrieve_similar",
+        "score",
+        "gap_analysis",
+        "draft_summary",
+        "human_approval"
+      ],
+      "expected_path": [
+        "parse_resume",
+        "fetch_jobs",
+        "retrieve_similar",
+        "score",
+        "gap_analysis",
+        "draft_summary",
+        "human_approval"
+      ],
+      "latency_sec": 7.902,
+      "errors": []
+    },
+    {
+      "id": "case-13",
+      "category": "missing_skills",
+      "routing_correct": 1.0,
+      "groundedness": 1.0,
+      "task_success": 1.0,
+      "actual_path": [
+        "parse_resume",
+        "fetch_jobs",
+        "retrieve_similar",
+        "score",
+        "gap_analysis",
+        "draft_summary",
+        "human_approval"
+      ],
+      "expected_path": [
+        "parse_resume",
+        "fetch_jobs",
+        "retrieve_similar",
+        "score",
+        "gap_analysis",
+        "draft_summary",
+        "human_approval"
+      ],
+      "latency_sec": 8.212,
+      "errors": []
+    }
+  ]
+}

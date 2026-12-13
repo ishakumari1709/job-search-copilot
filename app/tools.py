@@ -244,7 +244,7 @@ def draft_summary(
     resume_text: str | None = None,
     timeout: float = DEFAULT_TOOL_TIMEOUT,
     session_id: str | None = None,
-    prompt_name: str = "draft_v1",
+    prompt_name: str = "draft_v2",
 ) -> DraftSummary | ToolError:
     """Draft a tailored, resume-grounded application summary."""
     try:
